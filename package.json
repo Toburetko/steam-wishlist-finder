@@ -1,0 +1,13 @@
+{
+  "name": "steam-wishlist-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find games from your Steam wishlist in your friends' libraries.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public --compatibility-date=2026-11-01"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

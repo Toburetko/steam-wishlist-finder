@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find the games from your Steam wishlist in your friends' libraries.">
+  <title>Steam Wishlist Finder</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a9fff' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.6 1.1 4.4 2.5l1.2 1.9 1.2-1.9c.8-1.4 2.4-2.5 4.4-2.5 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="site-title">Steam Wishlist Finder</h1>
+        <p class="site-tagline">See which games from your wishlist your friends already own.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="setup-title">
+      <h2 id="setup-title" class="visually-hidden">Setup</h2>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-number">1</span>
+          <h3>Your Steam profile</h3>
+        </div>
+        <label class="label" for="my-id">SteamID64 or profile link</label>
+        <input
+          id="my-id"
+          class="input"
+          type="text"
+          placeholder="76561198000000000 or https://steamcommunity.com/id/yourname"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <p id="my-id-error" class="field-error" hidden></p>
+        <p class="hint">
+          Your wishlist must be public. In Steam: Profile → Edit Profile → Privacy Settings → Game details → Public.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-number">2</span>
+          <h3>Your friends</h3>
+        </div>
+        <ul id="friends-list" class="friends-list"></ul>
+        <button id="add-friend-btn" type="button" class="btn btn--dashed">+ Add friend</button>
+        <p class="hint">
+          Each friend needs public <strong>Game details</strong> in their Steam privacy settings, otherwise their library cannot be read.
+          Only games owned by the friend’s own account are detected: games they play through Steam Family Sharing are not part of their library.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button id="search-btn" type="button" class="btn btn--primary">Find games</button>
+        <button id="demo-btn" type="button" class="btn btn--ghost">Load demo data</button>
+      </div>
+
+      <p class="privacy-note">
+        No sign-in, no passwords. Nothing is stored: everything you enter stays only on this page and disappears when you reload it.
+      </p>
+    </section>
+
+    <section id="status" aria-live="polite"></section>
+
+    <section id="results" class="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title" class="results-title">Results</h2>
+      <p id="summary" class="summary"></p>
+      <ul id="friend-status" class="friend-status"></ul>
+
+      <div class="toolbar">
+        <input
+          id="game-search"
+          class="input toolbar-search"
+          type="search"
+          placeholder="Search by game title…"
+          aria-label="Search by game title"
+          autocomplete="off"
+        >
+
+        <div class="segmented" role="group" aria-label="Filter games">
+          <button type="button" class="segmented-btn is-active" data-filter="all" aria-pressed="true">
+            All games <span id="count-all" class="count">0</span>
+          </button>
+          <button type="button" class="segmented-btn" data-filter="owned" aria-pressed="false">
+            Owned by friends <span id="count-owned" class="count">0</span>
+          </button>
+          <button type="button" class="segmented-btn" data-filter="none" aria-pressed="false">
+            Owned by nobody <span id="count-none" class="count">0</span>
+          </button>
+        </div>
+
+        <label class="sort">
+          <span class="sort-label">Sort by</span>
+          <select id="sort-select" class="input select">
+            <option value="alpha">Alphabetical (A–Z)</option>
+            <option value="friends">Number of friends</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="games-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Steam Wishlist Finder is an independent project and is not affiliated with or endorsed by Valve Corporation. Steam and the Steam logo are trademarks of Valve Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>
