@@ -74,4 +74,8 @@ npm run dev
 - Build output directory: **public**
 - Environment variable (type **Secret**): `STEAM_API_KEY`
 
+## AI disclosure
+
+This project was built with the help of AI tools.
+
 Never commit your API key and never put it in client-side code.
